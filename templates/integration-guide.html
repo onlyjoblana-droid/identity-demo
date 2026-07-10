@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Petunjuk Integrasi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="success-card">
+        <p class="eyebrow">Petunjuk Integrasi</p>
+        <h1>SSO & AD/LDAP</h1>
+        <p>Berikut contoh alur dan field yang umum dipakai saat mengintegrasikan login ke sistem identitas perusahaan.</p>
+
+        <div class="info-box" style="text-align:left; margin-top:20px;">
+          <h3>1. Integrasi SSO</h3>
+          <ul>
+            <li><strong>Provider:</strong> Microsoft Entra ID / Okta / Auth0</li>
+            <li><strong>Redirect URI:</strong> https://your-app.example.com/callback</li>
+            <li><strong>Client ID:</strong> 12345678-90ab-cdef-1234-567890abcdef</li>
+            <li><strong>Client Secret:</strong> your-client-secret</li>
+            <li><strong>Scope:</strong> openid profile email</li>
+          </ul>
+          <p><strong>Contoh pengisian:</strong> klik tombol SSO, lalu arahkan user ke authorize endpoint dan tangkap callback token.</p>
+        </div>
+
+        <div class="info-box" style="text-align:left; margin-top:16px;">
+          <h3>2. Integrasi AD/LDAP</h3>
+          <ul>
+            <li><strong>Server:</strong> ldap://dc.corp.local</li>
+            <li><strong>Domain:</strong> corp.local</li>
+            <li><strong>Base DN:</strong> CN=Users,DC=corp,DC=local</li>
+            <li><strong>Bind DN:</strong> CN=svc-auth,OU=Service Accounts,DC=corp,DC=local</li>
+            <li><strong>Username:</strong> nama.user</li>
+            <li><strong>Password:</strong> password-ldap</li>
+          </ul>
+          <p><strong>Contoh pengisian:</strong> isi domain, username, dan password pada form AD/LDAP lalu verifikasi credential melalui LDAP bind.</p>
+        </div>
+
+        <div class="actions-row">
+          <a class="primary-btn" href="index.html">Kembali ke halaman demo</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

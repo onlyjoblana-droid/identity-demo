@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Berhasil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="success-card">
+        <p class="eyebrow">Login berhasil</p>
+        <h1>Selamat datang di dashboard demo</h1>
+        <p id="welcome-message">Anda berhasil masuk menggunakan akun demo.</p>
+        <div class="actions-row">
+          <a class="primary-btn" href="index.html">Kembali ke halaman login</a>
+          <button class="secondary-btn" id="logout-btn" type="button">Logout</button>
+          <button class="secondary-btn" id="reset-btn" type="button">Reset session</button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const email = params.get('email') || 'pengguna';
+      const message = document.getElementById('welcome-message');
+      const logoutBtn = document.getElementById('logout-btn');
+      const resetBtn = document.getElementById('reset-btn');
+
+      message.textContent = `Login berhasil untuk ${email}. Anda sekarang berada di halaman sukses demo.`;
+
+      function clearSession() {
+        sessionStorage.removeItem('demo-session');
+        localStorage.removeItem('demo-session');
+      }
+
+      logoutBtn?.addEventListener('click', () => {
+        clearSession();
+        window.location.href = 'index.html';
+      });
+
+      resetBtn?.addEventListener('click', () => {
+        clearSession();
+        window.location.href = 'index.html?reset=1';
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Konfigurasi SSO & LDAP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="success-card">
+        <p class="eyebrow">Konfigurasi</p>
+        <h1>Halaman khusus SSO & LDAP/AD</h1>
+        <p>Isi nilai konfigurasi di bawah ini untuk mempersiapkan integrasi SSO dan LDAP/AD.</p>
+
+        <form id="config-form" style="text-align:left; margin-top:20px;">
+          <div class="info-box">
+            <h3>SSO Configuration</h3>
+            <label>
+              Tenant ID
+              <input type="text" name="tenant_id" placeholder="contoh: 11111111-2222-3333-4444-555555555555" />
+            </label>
+            <label>
+              Client ID
+              <input type="text" name="client_id" placeholder="contoh: 22222222-3333-4444-5555-666666666666" />
+            </label>
+            <label>
+              Client Secret
+              <input type="password" name="client_secret" placeholder="masukkan client secret" />
+            </label>
+            <label>
+              Redirect URI
+              <input type="text" name="redirect_uri" placeholder="https://app.example.com/auth/callback" />
+            </label>
+            <label>
+              Scope
+              <input type="text" name="scope" value="openid profile email" />
+            </label>
+          </div>
+
+          <div class="info-box" style="margin-top:16px;">
+            <h3>LDAP/AD Configuration</h3>
+            <label>
+              Server
+              <input type="text" name="ldap_server" placeholder="ldap://dc.corp.local" />
+            </label>
+            <label>
+              Port
+              <input type="number" name="ldap_port" value="389" />
+            </label>
+            <label>
+              Base DN
+              <input type="text" name="ldap_base_dn" placeholder="OU=Users,DC=corp,DC=local" />
+            </label>
+            <label>
+              User DN Template
+              <input type="text" name="ldap_user_dn_template" placeholder="CN={username},OU=Users,DC=corp,DC=local" />
+            </label>
+            <label>
+              SSL
+              <input type="checkbox" name="ldap_use_ssl" />
+            </label>
+          </div>
+
+          <button class="primary-btn" type="submit">Simpan konfigurasi</button>
+        </form>
+
+        <div class="actions-row">
+          <a class="primary-btn" href="index.html">Kembali ke halaman demo</a>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const form = document.getElementById('config-form');
+      form?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(form);
+        const payload = Object.fromEntries(formData.entries());
+        payload.ldap_use_ssl = formData.get('ldap_use_ssl') === 'on';
+
+        await fetch('http://127.0.0.1:3001/api/config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        alert('Konfigurasi disimpan untuk sesi demo.');
+      });
+    </script>
+  </body>
+</html>

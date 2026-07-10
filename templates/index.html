@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo Login Identity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">Identity Demo</p>
+          <h1>Demo login modern dengan dukungan SSO, AD/LDAP, dan password biasa</h1>
+          <p>
+            Halaman ini menampilkan pengalaman login yang dapat dipakai untuk presentasi
+            maupun uji alur autentikasi sebelum integrasi ke sistem backend yang sesungguhnya.
+          </p>
+          <div class="guide-links">
+            <a class="guide-link" href="integration-guide.html">Lihat petunjuk integrasi SSO & AD/LDAP</a>
+            <a class="guide-link" href="config-page.html">Halaman konfigurasi & integrasi</a>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="tab-list" role="tablist" aria-label="Metode login">
+            <button class="tab active" data-target="sso-panel" role="tab" aria-selected="true">
+              SSO
+            </button>
+            <button class="tab" data-target="ldap-panel" role="tab" aria-selected="false">
+              AD/LDAP
+            </button>
+            <button class="tab" data-target="password-panel" role="tab" aria-selected="false">
+              Password
+            </button>
+          </div>
+
+          <div id="sso-panel" class="panel active" role="tabpanel">
+            <h2>Login dengan SSO</h2>
+            <p>Gunakan Single Sign-On untuk masuk melalui penyedia identitas yang sudah terhubung.</p>
+            <button class="primary-btn" id="sso-btn">Lanjutkan dengan Microsoft Entra ID</button>
+            <div class="info-box">
+              <strong>Demo:</strong> Menyimulasikan alur SSO dan menampilkan status autentikasi berhasil.
+            </div>
+          </div>
+
+          <div id="ldap-panel" class="panel" role="tabpanel" hidden>
+            <h2>Login dengan AD/LDAP</h2>
+            <form id="ldap-form">
+              <label>
+                Domain
+                <input type="text" name="domain" placeholder="corp.local" required />
+              </label>
+              <label>
+                Username
+                <input type="text" name="username" placeholder="nama.user" required />
+              </label>
+              <label>
+                Password
+                <input type="password" name="password" placeholder="Masukkan password" required />
+              </label>
+              <button class="primary-btn" type="submit">Masuk via AD/LDAP</button>
+            </form>
+          </div>
+
+          <div id="password-panel" class="panel" role="tabpanel" hidden>
+            <h2>Login dengan Email & Password</h2>
+            <div class="info-box" role="note">
+              <strong>Akun demo untuk testing:</strong>
+              <ul>
+                <li><strong>User:</strong> admin@demo.com</li>
+                <li><strong>Password:</strong> Demo123!</li>
+                <li><strong>Alternatif:</strong> user@demo.com / Password1!</li>
+              </ul>
+              <p>Gunakan salah satu akun di atas untuk melihat alur login berhasil.</p>
+            </div>
+            <form id="password-form">
+              <label>
+                Email
+                <input type="email" name="email" placeholder="nama@perusahaan.com" required />
+              </label>
+              <label>
+                Password
+                <input type="password" name="password" placeholder="Masukkan password" required />
+              </label>
+              <button class="primary-btn" type="submit">Masuk</button>
+            </form>
+          </div>
+
+          <div id="status-box" class="status-box" aria-live="polite">
+            <span class="status-label">Status</span>
+            <p id="status-message">Silakan pilih metode login untuk mencoba demo.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
